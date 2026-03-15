@@ -15,7 +15,8 @@ class StarterGUI:
         starters = {
             1: "bulbasaur",
             4: "charmander",
-            7: "squirtle"
+            7: "squirtle",
+            150: "mewtwo"
         }
 
         tk.Label(self.root, text="Choose your Starter!", font=("Arial", 16)).pack(pady=10)
