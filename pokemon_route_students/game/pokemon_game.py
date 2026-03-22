@@ -34,9 +34,19 @@ class PokemonGame:
 
     def total_attack(self, attacker_types, defender_types):
 
-        # TO DO
+        score_list = [] # Lista vazia para guardar os scores
+    
+        for i in range (len(attacker_types)): # For exterior para percorrer a lista do attacker
+            score = 1.0
+            for j in range(len(defender_types)): # For interior para percorrer a lista dos defenders
+                a = attacker_types[i] # Variaveis com os tipos
+                d = defender_types[j]
+                pl = list(self.prolog.query(f"attack({a},{d},Effect)")) # Query para o prolog que vai devolver as soluções em lista que eu quero 
+                e = float(pl[0]["Effect"]) # Guardar a sol que eu quero em e 
+                score = score * e # Multiplicar pelo score que já existia com o mesmo attacker
+            score_list.append(score) # Guardo o score final desse attacker com os vários defender na lista
 
-        return 0
+        return max(score_list) # Vejo qual é o maximo na lista e dou return 
 
     # --------------------------------
 
