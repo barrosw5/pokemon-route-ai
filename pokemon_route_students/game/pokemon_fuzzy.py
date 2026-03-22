@@ -54,20 +54,15 @@ def calculate_prob(level_input, effect_input):
     print_membership("Probability_High", prob.universe, prob['high'].mf)
 
     # Define rules
-    # Rule1 = (level is good AND effect is strong) then probability is high
     rule1 = ctrl.Rule(level['good'] & effect['strong'], prob['high'])
-
-    # Rule2 = (level is bad AND effect is weak) then probability is low
     rule2 = ctrl.Rule(level['bad'] & effect['weak'], prob['low'])
-
-    # Rule3 = (level is neutral AND effect is normal) then probability is medium
     rule3 = ctrl.Rule(level['neutral'] & effect['normal'], prob['medium'])
-
-    # Rule4 = (level is good AND effect is weak) then probability is medium
     rule4 = ctrl.Rule(level['good'] & effect['weak'], prob['medium'])
-
-    # Rule5 = (level is bad AND effect is strong) then probability is medium
     rule5 = ctrl.Rule(level['bad'] & effect['strong'], prob['medium'])
+    rule6 = ctrl.Rule(level['good'] & effect['normal'], prob['high'])
+    rule7 = ctrl.Rule(level['bad'] & effect['normal'], prob['low'])
+    rule8 = ctrl.Rule(level['neutral'] & effect['weak'], prob['low'])
+    rule9 = ctrl.Rule(level['neutral'] & effect['strong'], prob['high'])
 
 
     # PASSO 1) Valor de verdade das proposições atómicas das condições das regras
@@ -98,6 +93,10 @@ def calculate_prob(level_input, effect_input):
     rule3_and = min(l_neutral, e_normal)
     rule4_and = min(l_good, e_weak)
     rule5_and = min(l_bad, e_strong)
+    rule6_and = min(l_good, e_normal)
+    rule7_and = min(l_bad, e_normal)
+    rule8_and = min(l_neutral, e_weak)
+    rule9_and = min(l_neutral, e_strong)
 
     print("\nPasso 2) Determinação dos valores de verdade das condições lógicas:")
     print(f"Ө_level=good_AND_effect=strong({level_input}, {effect_input}): {rule1_and}")
@@ -105,6 +104,10 @@ def calculate_prob(level_input, effect_input):
     print(f"Ө_level=neutral_AND_effect=normal({level_input}, {effect_input}): {rule3_and}")
     print(f"Ө_level=good_AND_effect=weak({level_input}, {effect_input}): {rule4_and}")
     print(f"Ө_level=bad_AND_effect=strong({level_input}, {effect_input}): {rule5_and}")
+    print(f"Ө_level=good_AND_effect=normal({level_input}, {effect_input}): {rule6_and}")
+    print(f"Ө_level=bad_AND_effect=normal({level_input}, {effect_input}): {rule7_and}")
+    print(f"Ө_level=neutral_AND_effect=weak({level_input}, {effect_input}): {rule8_and}")
+    print(f"Ө_level=neutral_AND_effect=strong({level_input}, {effect_input}): {rule9_and}")
 
     # PASSO 3) Determinação das contribuições de cada uma das N regras
     # Definir o metodo, neste caso shrink
@@ -114,6 +117,10 @@ def calculate_prob(level_input, effect_input):
     medium_activation_r3 = np.minimum(rule3_and, prob['medium'].mf)
     medium_activation_r4 = np.minimum(rule4_and, prob['medium'].mf)
     medium_activation_r5 = np.minimum(rule5_and, prob['medium'].mf)
+    high_activation_r6 = np.minimum(rule6_and, prob['high'].mf)
+    low_activation_r7  = np.minimum(rule7_and, prob['low'].mf)
+    low_activation_r8  = np.minimum(rule8_and, prob['low'].mf)
+    high_activation_r9 = np.minimum(rule9_and, prob['high'].mf)
 
     print("\nPasso 3) Determinação das contribuições de cada uma das N regras:")
     print_membership("Rule 1 (AND → high) μ_prob_1", prob.universe, high_activation_r1)
@@ -121,6 +128,10 @@ def calculate_prob(level_input, effect_input):
     print_membership("Rule 3 (AND → medium) μ_prob_3", prob.universe, medium_activation_r3)
     print_membership("Rule 4 (AND → medium) μ_prob_4", prob.universe, medium_activation_r4)
     print_membership("Rule 5 (AND → medium) μ_prob_5", prob.universe, medium_activation_r5)
+    print_membership("Rule 6 (AND → high) μ_prob_6", prob.universe, high_activation_r6)
+    print_membership("Rule 7 (AND → low) μ_prob_7", prob.universe, low_activation_r7)
+    print_membership("Rule 8 (AND → low) μ_prob_8", prob.universe, low_activation_r8)
+    print_membership("Rule 9 (AND → high) μ_prob_9", prob.universe, high_activation_r9)
 
     # PASSO 4) Else-link
     # Definir o metodo, neste caso OR-link
@@ -130,7 +141,11 @@ def calculate_prob(level_input, effect_input):
         low_activation_r2,
         medium_activation_r3,
         medium_activation_r4,
-        medium_activation_r5
+        medium_activation_r5,
+        high_activation_r6,
+        low_activation_r7,
+        low_activation_r8,
+        high_activation_r9
     ])
 
     print("\nPasso 4) Else-link:")
