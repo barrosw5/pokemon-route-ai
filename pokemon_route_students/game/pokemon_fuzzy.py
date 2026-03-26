@@ -10,7 +10,7 @@ e o efeito do ataque e devolve como input a probabilidade de ganhar
 def calculate_prob(level_input, effect_input):
     # Antecedents are the inputs of the rules
     level  = ctrl.Antecedent(np.arange(-10, 11, 1), 'level')
-    effect = ctrl.Antecedent(np.array([0, 0.5, 1, 2]), 'effect')
+    effect = ctrl.Antecedent(np.array([0, 0.25, 0.5, 1, 2, 4]), 'effect')
 
     # Consequents are the ouputs of the rules
     prob   = ctrl.Consequent(np.arange(0, 1.1, 0.1), 'prob')
@@ -24,9 +24,9 @@ def calculate_prob(level_input, effect_input):
     level['good']    = np.array([0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2, 0.5, 0.8, 0.9, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0])
 
     # EFFECT (3 estados)
-    effect['weak']   = np.array([1.0, 0.6, 0.0, 0.0])
-    effect['normal'] = np.array([0.0, 0.4, 1.0, 0.0])
-    effect['strong'] = np.array([0.0, 0.0, 0.0, 1.0])
+    effect['weak']   = np.array([1.0, 0.8, 0.6, 0.0, 0.0, 0.0])
+    effect['normal'] = np.array([0.0, 0.0, 0.3, 1.0, 0.0, 0.0])
+    effect['strong'] = np.array([0.0, 0.0, 0.0, 0.3, 1.0, 1.0])
 
     # PROBABILITY (3 estados)
     prob['low']    = np.array([1.0, 0.8, 0.6, 0.4, 0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0])
