@@ -8,6 +8,9 @@ e o efeito do ataque e devolve como input a probabilidade de ganhar
 '''
 
 def calculate_prob(level_input, effect_input):
+
+    level_input = max(-10, min(level_input, 10))
+
     # Antecedents are the inputs of the rules
     level  = ctrl.Antecedent(np.arange(-10, 11, 1), 'level')
     effect = ctrl.Antecedent(np.array([0, 0.25, 0.5, 1, 2, 4]), 'effect')
