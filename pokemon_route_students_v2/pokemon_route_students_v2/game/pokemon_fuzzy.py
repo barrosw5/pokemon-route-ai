@@ -113,7 +113,7 @@ def calculate_prob(level_input, effect_input):
     print(f"Ө_level=neutral_AND_effect=strong({level_input}, {effect_input}): {rule9_and}")
 
     # PASSO 3) Determinação das contribuições de cada uma das N regras
-    # Definir o metodo, neste caso shrink
+    # Definir o metodo, neste caso truncate
 
     high_activation_r1 = np.minimum(rule1_and, prob['high'].mf)
     low_activation_r2  = np.minimum(rule2_and, prob['low'].mf)
