@@ -41,7 +41,7 @@ This project demonstrates the integration of **symbolic AI (Prolog knowledge bas
 ## Project Structure
 
 ```
-pokemon_route/
+pokemon_route_students_v2/
 │
 ├── main.py
 │
